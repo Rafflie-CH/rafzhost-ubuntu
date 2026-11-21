@@ -1,6 +1,6 @@
 # ============================================================
 # RafzHost — Lightweight Railway Ubuntu SSH
-# Ultra-minimal Ubuntu 24.04 SSH server for Railway VPS
+# Ubuntu 24.04 + SSH + Node LTS + PM2 ready for bots
 # Telegram: t.me/Rafzbotz | t.me/RafzHost
 # ============================================================
 
@@ -18,8 +18,8 @@ RUN userdel -r ubuntu 2>/dev/null || true
 RUN sed -i 's/^Components: .*/Components: main restricted universe multiverse/' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true \
     && printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' > /etc/apt/apt.conf.d/80-retries
 
-# Base packages (retry-friendly)
-RUN apt-get update \
+# Base system + SSH
+RUN apt-get update -y \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
@@ -31,17 +31,15 @@ RUN apt-get update \
         git \
         vim \
         nano \
+        unzip \
         net-tools \
         iputils-ping \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Extra tools (separate layer so base still builds if universe is flaky)
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        htop \
-        tmux \
-        neofetch \
+# Optional tools (non-fatal if universe is flaky)
+RUN apt-get update -y \
+    && apt-get install -y --no-install-recommends htop tmux neofetch \
     || apt-get install -y --no-install-recommends htop tmux \
     || true \
     && apt-get clean \
@@ -57,13 +55,19 @@ RUN mkdir -p /run/sshd \
     && sed -i 's/#PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config \
     && locale-gen en_US.UTF-8
 
-# Node.js 26 LTS (NodeSource) + latest npm + pm2
-RUN curl -fsSL https://deb.nodesource.com/setup_26.x | bash - \
+# Node.js LTS (NodeSource) + npm + pm2 + bots folder
+# setup command (build-time):
+# export DEBIAN_FRONTEND=noninteractive && apt-get update -y && apt-get install -y curl git
+# && curl -fsSL https://deb.nodesource.com/setup_lts.x | bash -
+# && apt-get install -y nodejs && npm install -g pm2 && mkdir -p /root/bots
+RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && npm install -g npm@latest pm2 \
+    && mkdir -p /root/bots \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* \
-    && node -v && npm -v && pm2 -v
+    && node -v && npm -v && pm2 -v \
+    && echo "SETUP SELESAI"
 
 # Welcome banner + entrypoint
 COPY rafz-welcome.sh /etc/profile.d/rafz-welcome.sh
