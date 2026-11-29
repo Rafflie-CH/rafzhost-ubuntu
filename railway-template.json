@@ -1,68 +1,40 @@
 {
-  "name": "RafzHost · Lightweight Ubuntu SSH",
-  "description": "Ultra-light Ubuntu 24.04 SSH server for Railway. Root access, Node.js 26 + PM2, neofetch. Fast deploy, minimal image. Perfect simple VPS-like container. Only ROOT_PASSWORD required.",
+  "name": "RafzHost Ubuntu SSH",
+  "description": "Ubuntu 24.04 SSH + Node LTS + PM2. Set ROOT_PASSWORD. Paid plan recommended (trial often restricted by Railway).",
   "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
-  "readme": "# RafzHost — Lightweight Ubuntu SSH for Railway\n\n![RafzHost](https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg)\n\nMinimal Ubuntu 24.04 SSH server with **Node.js 26** + **PM2** ready.\n\n## Deploy Steps\n1. Set **ROOT_PASSWORD** (required) in Variables\n2. Add **TCP Proxy** on port `22` (Settings → Networking)\n3. Redeploy, then connect:\n\n```bash\nssh root@<your-railway-domain> -p <port>\n```\n\n## Variables\n- `ROOT_PASSWORD` (**required**) — root password\n- `HOSTNAME` (optional) — custom hostname\n- `SSH_USERNAME` + `SSH_PASSWORD` (optional) — secondary sudo user\n- `AUTHORIZED_KEYS` (optional) — SSH public keys for root\n\n## Included\n- Node.js 26.x + npm\n- PM2 (global)\n- neofetch, git, htop, tmux, vim, nano\n\nTelegram: t.me/Rafzbotz · t.me/RafzHost\n\n© RafzHost",
-  "services": [
-    {
-      "name": "rafzhost-ssh",
+  "services": {
+    "rafzhost": {
+      "name": "rafzhost-ubuntu-ssh",
       "source": {
-        "repo": "https://github.com/Rafflie-CH/rafzhost-ubuntu-ssh",
-        "branch": "main"
-      },
-      "build": {
-        "builder": "DOCKERFILE",
-        "dockerfilePath": "Dockerfile",
-        "buildContext": "."
-      },
-      "deploy": {
-        "startCommand": "/usr/local/bin/entrypoint.sh",
-        "restartPolicyType": "ON_FAILURE",
-        "restartPolicyMaxRetries": 10,
-        "healthcheckTimeout": 120,
-        "sleepApplicationStop": true,
-        "multiRegion": false
-      },
-      "networking": {
-        "restricted": false
+        "repo": "Rafflie-CH/rafzhost-ubuntu-ssh"
       },
       "variables": {
         "ROOT_PASSWORD": {
-          "required": true,
-          "secret": true,
-          "description": "Mandatory root password. Container will refuse to start without it. Change after first login."
+          "isOptional": false,
+          "description": "Root password (required for SSH login)"
         },
         "HOSTNAME": {
-          "required": false,
-          "secret": false,
-          "description": "Optional custom hostname for the container."
+          "isOptional": true,
+          "description": "Optional custom hostname"
         },
         "SSH_USERNAME": {
-          "required": false,
-          "secret": false,
-          "description": "Optional secondary user. Must be set together with SSH_PASSWORD."
+          "isOptional": true,
+          "description": "Optional secondary user (NOT root). Needs SSH_PASSWORD."
         },
         "SSH_PASSWORD": {
-          "required": false,
-          "secret": true,
-          "description": "Password for the optional secondary user. Set together with SSH_USERNAME."
+          "isOptional": true,
+          "description": "Password for secondary user"
         },
         "AUTHORIZED_KEYS": {
-          "required": false,
-          "secret": true,
-          "description": "SSH public key(s) for root key-based authentication. Password login stays enabled."
+          "isOptional": true,
+          "description": "SSH public key(s) for root"
+        }
+      },
+      "networking": {
+        "tcpProxies": {
+          "22": {}
         }
       }
     }
-  ],
-  "proxy": {
-    "application": "rafzhost-ssh",
-    "ports": [
-      {
-        "port": 22,
-        "protocol": "tcp",
-        "service": "rafzhost-ssh"
-      }
-    ]
   }
 }

@@ -1,111 +1,51 @@
-<p align="center">
-  <img src="https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg" alt="RafzHost" width="100%"/>
-</p>
+# RafzHost · Ubuntu SSH (Railway)
 
-<p align="center">
-  <h1 align="center">RafzHost · Lightweight Ubuntu SSH</h1>
-</p>
+Ubuntu 24.04 + OpenSSH + Node.js LTS + PM2  
+Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me/RafzHost)
 
-<p align="center">
-  <b>Ultra-light Ubuntu 24.04 SSH server for Railway</b><br/>
-  Root access · Node.js LTS + PM2 · Ready for bots · Fast deploy
-</p>
+## Important (baca dulu)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/platform-Railway-blue" alt="Platform">
-  <img src="https://img.shields.io/badge/Ubuntu-24.04-orange" alt="Ubuntu">
-  <img src="https://img.shields.io/badge/SSH-OpenSSH-green" alt="SSH">
-  <img src="https://img.shields.io/badge/Node.js-LTS-brightgreen" alt="Node">
-  <img src="https://img.shields.io/badge/PM2-included-success" alt="PM2">
-  <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
-</p>
+Railway sering **restrict trial / free workspace** yang deploy SSH / VPS-style service  
+dengan pesan *unusual / suspicious activity*. **Tidak bisa di-appeal** — hanya hilang  
+setelah upgrade ke **Hobby / Pro**.
 
----
-
-Super lightweight Docker image for **Railway** based on **Ubuntu 24.04** with SSH enabled.  
-Root access + Node.js LTS + PM2 + folder `/root/bots` siap dipakai bot.
+Gunakan **paid plan** biar deploy stabil. Template ini bukan jaminan lolos filter Railway.
 
 ## Features
 
-- Ubuntu 24.04 base
-- Root login enabled
-- Mandatory `ROOT_PASSWORD`
-- Optional `HOSTNAME`, secondary user, `AUTHORIZED_KEYS`
-- **Node.js LTS** (NodeSource `setup_lts.x`)
-- **npm latest** + **PM2** global
-- Folder `/root/bots` auto-created
-- `unzip`, `wget`, `curl`, `git` siap download SC
-- Welcome banner dengan tips bot
+- Root SSH (port 22 TCP proxy)
+- HTTP health `/health` (port 8080) biar service keliatan normal
+- Node.js LTS + npm + PM2
+- Folder `/root/bots`
+- Optional hostname / secondary user / authorized_keys
 
-## Quick Start (Railway)
+## Variables
 
-1. Deploy repo / template
-2. Set `ROOT_PASSWORD` (wajib)
-3. Networking → **TCP Proxy** port **22**
-4. Connect:
-
-```bash
-ssh root@<domain-railway> -p <port>
-```
-
-## Environment Variables
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `ROOT_PASSWORD` | **Yes** | Root password |
+| Name | Required | Notes |
+|------|----------|--------|
+| `ROOT_PASSWORD` | **Yes** | Password root SSH |
 | `HOSTNAME` | No | Custom hostname |
-| `SSH_USERNAME` | No | Secondary user |
-| `SSH_PASSWORD` | No | Password secondary user |
-| `AUTHORIZED_KEYS` | No | SSH public key(s) |
+| `SSH_USERNAME` | No | User tambahan (**jangan** `root`) |
+| `SSH_PASSWORD` | No | Password user tambahan |
+| `AUTHORIZED_KEYS` | No | Public key SSH |
 
-## Bot workflow (setelah SSH)
+## Connect
 
-### 1. Buat folder bot
+1. Set `ROOT_PASSWORD`
+2. Networking → TCP Proxy **22**
+3. Optional: generate domain (HTTP health di `/health`)
+4. `ssh root@<tcp-domain> -p <port>`
+
+## Bot commands (setelah SSH)
+
 ```bash
 mkdir -p /root/bots/nama_bot && cd /root/bots/nama_bot
-```
-
-### 2. Download SC dari Catbox
-```bash
-apt update && apt install -y unzip
-wget "LINK_CATBOX" -O file.zip
-unzip file.zip
-rm file.zip
-```
-
-### 3. Install & jalanin
-```bash
+wget "LINK_CATBOX" -O file.zip && unzip file.zip && rm file.zip
 npm install
 pm2 start npm --name "nama-bot" -- start
-pm2 save
+pm2 logs nama-bot
 ```
 
-### 4. Perintah PM2 sehari-hari
-```bash
-pm2 start npm --name "nama-bot" -- start   # run
-pm2 stop nama-bot                          # stop
-pm2 restart nama-bot                       # restart
-pm2 logs nama-bot                          # lihat log
-pm2 list                                   # list proses
-pm2 delete all                             # hapus semua proses
-```
+## License
 
-## Included tools
-
-`node` · `npm` · `pm2` · `git` · `curl` · `wget` · `unzip` · `vim` · `nano` · `htop` · `tmux` · `neofetch` · `sudo`
-
-## Notes
-
-- Container, bukan VPS beneran — data hilang saat redeploy (pakai Volume kalau perlu).
-- Workspace Railway yang kena restrict / "suspicious activity" harus upgrade plan atau hubungi support Railway — itu di sisi akun, bukan image.
-
-## Links
-
-- Main: [t.me/Rafzbotz](https://t.me/Rafzbotz)
-- Channel: [t.me/RafzHost](https://t.me/RafzHost)
-
----
-
-<p align="center">
-  © RafzHost · Built for Railway
-</p>
+MIT · RafzHost
