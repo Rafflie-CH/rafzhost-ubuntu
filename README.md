@@ -1,15 +1,7 @@
-# RafzHost · Ubuntu SSH (Railway)
+# RafzHost · Ubuntu Terminal
 
 Ubuntu 24.04 + OpenSSH + Node.js LTS + PM2  
 Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me/RafzHost)
-
-## Important (baca dulu)
-
-Railway sering **restrict trial / free workspace** yang deploy SSH / VPS-style service  
-dengan pesan *unusual / suspicious activity*. **Tidak bisa di-appeal** — hanya hilang  
-setelah upgrade ke **Hobby / Pro**.
-
-Gunakan **paid plan** biar deploy stabil. Template ini bukan jaminan lolos filter Railway.
 
 ## Features
 
