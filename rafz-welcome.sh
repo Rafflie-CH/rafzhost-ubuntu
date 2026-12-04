@@ -1,6 +1,7 @@
+
 #!/bin/bash
-# RafzHost SSH welcome banner
-# Telegram: t.me/Rafzbotz | t.me/RafzHost
+# RayzHost SSH welcome banner
+# Telegram: t.me/RayzGembel | t.me/maklohlch
 
 [ -t 1 ] || return 0 2>/dev/null || exit 0
 
@@ -24,15 +25,15 @@ _npm="$(npm -v 2>/dev/null || echo 'n/a')"
 _pm2="$(pm2 -v 2>/dev/null || echo 'n/a')"
 
 printf '\n'
-printf '%s\n' "${C_CYAN}${C_BOLD}  ██████╗  █████╗ ███████╗███████╗██╗  ██╗ ██████╗ ███████╗████████╗${C_RESET}"
-printf '%s\n' "${C_BLUE}${C_BOLD}  ██╔══██╗██╔══██╗██╔════╝╚══███╔╝██║  ██║██╔═══██╗██╔════╝╚══██╔══╝${C_RESET}"
-printf '%s\n' "${C_BLUE}${C_BOLD}  ██████╔╝███████║█████╗    ███╔╝ ███████║██║   ██║███████╗   ██║   ${C_RESET}"
-printf '%s\n' "${C_CYAN}${C_BOLD}  ██╔══██╗██╔══██║██╔══╝   ███╔╝  ██╔══██║██║   ██║╚════██║   ██║   ${C_RESET}"
-printf '%s\n' "${C_CYAN}${C_BOLD}  ██║  ██║██║  ██║██║     ███████╗██║  ██║╚██████╔╝███████║   ██║   ${C_RESET}"
-printf '%s\n' "${C_CYAN}${C_BOLD}  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝   ${C_RESET}"
+printf '%s\n' "${C_CYAN}${C_BOLD}  ██████╗  █████╗ ██╗   ██╗███████╗██╗  ██╗ ██████╗ ███████╗████████╗${C_RESET}"
+printf '%s\n' "${C_BLUE}${C_BOLD}  ██╔══██╗██╔══██╗╚██╗ ██╔╝╚══███╔╝██║  ██║██╔═══██╗██╔════╝╚══██╔══╝${C_RESET}"
+printf '%s\n' "${C_BLUE}${C_BOLD}  ██████╔╝███████║ ╚████╔╝   ███╔╝ ███████║██║   ██║███████╗   ██║   ${C_RESET}"
+printf '%s\n' "${C_CYAN}${C_BOLD}  ██╔══██╗██╔══██║  ╚██╔╝   ███╔╝  ██╔══██║██║   ██║╚════██║   ██║   ${C_RESET}"
+printf '%s\n' "${C_CYAN}${C_BOLD}  ██║  ██║██║  ██║   ██║   ███████╗██║  ██║╚██████╔╝███████║   ██║   ${C_RESET}"
+printf '%s\n' "${C_CYAN}${C_BOLD}  ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝   ${C_RESET}"
 printf '\n'
-printf '%s\n' "${C_WHITE}${C_BOLD}          Lightweight Ubuntu SSH · Railway VPS${C_RESET}"
-printf '%s\n' "${C_YELLOW}          t.me/Rafzbotz  ·  t.me/RafzHost${C_RESET}"
+printf '%s\n' "${C_WHITE}${C_BOLD}             RayzHost · Lightweight Ubuntu SSH${C_RESET}"
+printf '%s\n' "${C_YELLOW}          t.me/RayzGembel  ·  t.me/maklohlch${C_RESET}"
 printf '\n'
 printf '%s\n' "${C_GREY}  ────────────────────────────────────────────${C_RESET}"
 printf "  ${C_CYAN}User${C_RESET}     │ ${C_WHITE}%s${C_RESET} @ ${C_WHITE}%s${C_RESET}\n" "$_user" "$_host"
@@ -47,5 +48,5 @@ printf '%s\n' "${C_GREY}  ──────────────────
 printf "  ${C_GREEN}➜${C_RESET} bots folder: ${C_YELLOW}/root/bots${C_RESET}\n"
 printf "  ${C_GREEN}➜${C_RESET} run bot   : ${C_YELLOW}pm2 start npm --name nama-bot -- start${C_RESET}\n"
 printf "  ${C_GREEN}➜${C_RESET} logs      : ${C_YELLOW}pm2 logs nama-bot${C_RESET}\n"
-printf "  ${C_GREEN}➜${C_RESET} channel   : ${C_YELLOW}t.me/RafzHost${C_RESET}\n"
+printf "  ${C_GREEN}➜${C_RESET} channel   : ${C_YELLOW}t.me/RayzGembel${C_RESET}\n"
 printf '\n'
