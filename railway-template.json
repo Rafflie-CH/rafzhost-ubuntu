@@ -1,6 +1,6 @@
 {
   "name": "RafzHost Node Runtime",
-  "description": "Ubuntu 24.04 + Node LTS + PM2. Lightweight base for long-running Node processes. Set ROOT_PASSWORD.",
+  "description": "Ubuntu 24.04 + Node LTS + PM2. Lightweight base for long-running Node processes. Set ACCESS_KEY.",
   "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
   "services": {
     "rafzhost": {
@@ -9,30 +9,25 @@
         "repo": "Rafflie-CH/rafzhost-ubuntu"
       },
       "variables": {
-        "ROOT_PASSWORD": {
+        "ACCESS_KEY": {
           "isOptional": false,
-          "description": "Access credential (required)"
+          "description": "Main access credential (required)"
         },
         "HOSTNAME": {
           "isOptional": true,
           "description": "Optional custom hostname"
         },
-        "SSH_USERNAME": {
+        "APP_USER": {
           "isOptional": true,
-          "description": "Optional secondary user (NOT root). Needs SSH_PASSWORD."
+          "description": "Optional secondary user (not root). Pair with APP_PASS."
         },
-        "SSH_PASSWORD": {
+        "APP_PASS": {
           "isOptional": true,
           "description": "Password for secondary user"
         },
-        "AUTHORIZED_KEYS": {
+        "AUTH_KEYS": {
           "isOptional": true,
-          "description": "Public key(s)"
-        }
-      },
-      "networking": {
-        "tcpProxies": {
-          "22": {}
+          "description": "Public key(s) for key-based access"
         }
       }
     }

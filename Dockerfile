@@ -1,8 +1,3 @@
-# ============================================================
-# RafzHost — lightweight Node runtime base
-# Ubuntu 24.04 · Node LTS · PM2 · process manager
-# ============================================================
-
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -19,14 +14,13 @@ RUN sed -i 's/^Components: .*/Components: main restricted universe multiverse/' 
 RUN set -eux; \
     for i in 1 2 3; do apt-get update -y && break || sleep 4; done; \
     apt-get install -y --no-install-recommends \
-      ca-certificates curl wget gnupg locales \
-      openssh-server sudo \
+      ca-certificates curl wget gnupg locales sudo \
       git vim nano unzip \
-      net-tools iputils-ping \
-      htop tmux \
+      net-tools iputils-ping htop tmux \
+      openssh-server \
     || apt-get install -y --no-install-recommends \
-      ca-certificates curl wget gnupg locales \
-      openssh-server sudo git vim nano unzip net-tools iputils-ping; \
+      ca-certificates curl wget gnupg locales sudo \
+      git vim nano unzip net-tools iputils-ping openssh-server; \
     apt-get install -y --no-install-recommends neofetch || true; \
     apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 

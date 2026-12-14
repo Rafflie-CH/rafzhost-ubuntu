@@ -1,42 +1,46 @@
 #!/bin/bash
-# RafzHost entrypoint — Node runtime + process manager
 set -u
 
-echo "[rafzhost] boot..."
+echo "[rafz] starting..."
 
-if [ -z "${ROOT_PASSWORD:-}" ]; then
-  ROOT_PASSWORD="$(head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 18)"
+# Neutral env names + legacy fallbacks
+ACCESS_KEY="${ACCESS_KEY:-${ROOT_PASSWORD:-}}"
+APP_USER="${APP_USER:-${SSH_USERNAME:-}}"
+APP_PASS="${APP_PASS:-${SSH_PASSWORD:-}}"
+AUTH_KEYS="${AUTH_KEYS:-${AUTHORIZED_KEYS:-}}"
+
+if [ -z "${ACCESS_KEY}" ]; then
+  ACCESS_KEY="$(head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 18)"
   echo "=============================================="
-  echo "[rafzhost] ROOT_PASSWORD empty — generated:"
-  echo "[rafzhost]   ${ROOT_PASSWORD}"
-  echo "[rafzhost] Set ROOT_PASSWORD in Variables."
+  echo "[rafz] ACCESS_KEY empty — generated:"
+  echo "[rafz]   ${ACCESS_KEY}"
+  echo "[rafz] Set ACCESS_KEY (or ROOT_PASSWORD) in Variables."
   echo "=============================================="
 fi
-echo "root:${ROOT_PASSWORD}" | chpasswd
-echo "[rafzhost] credential applied"
+echo "root:${ACCESS_KEY}" | chpasswd
+echo "[rafz] credential applied"
 
 if [ -n "${HOSTNAME:-}" ]; then
   echo "${HOSTNAME}" > /etc/hostname 2>/dev/null || true
   hostname "${HOSTNAME}" 2>/dev/null || true
 fi
 
-# Secondary user (must NOT be "root")
-if [ -n "${SSH_USERNAME:-}" ] && [ -n "${SSH_PASSWORD:-}" ] && [ "${SSH_USERNAME}" != "root" ]; then
-  if id "${SSH_USERNAME}" &>/dev/null; then
-    echo "${SSH_USERNAME}:${SSH_PASSWORD}" | chpasswd
+if [ -n "${APP_USER}" ] && [ -n "${APP_PASS}" ] && [ "${APP_USER}" != "root" ]; then
+  if id "${APP_USER}" &>/dev/null; then
+    echo "${APP_USER}:${APP_PASS}" | chpasswd
   else
-    useradd -m -s /bin/bash "${SSH_USERNAME}" 2>/dev/null || true
-    echo "${SSH_USERNAME}:${SSH_PASSWORD}" | chpasswd
-    usermod -aG sudo "${SSH_USERNAME}" 2>/dev/null || true
-    echo "${SSH_USERNAME} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/${SSH_USERNAME}" 2>/dev/null || true
-    chmod 440 "/etc/sudoers.d/${SSH_USERNAME}" 2>/dev/null || true
+    useradd -m -s /bin/bash "${APP_USER}" 2>/dev/null || true
+    echo "${APP_USER}:${APP_PASS}" | chpasswd
+    usermod -aG sudo "${APP_USER}" 2>/dev/null || true
+    echo "${APP_USER} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/${APP_USER}" 2>/dev/null || true
+    chmod 440 "/etc/sudoers.d/${APP_USER}" 2>/dev/null || true
   fi
-  echo "[rafzhost] user ${SSH_USERNAME} ready"
+  echo "[rafz] user ${APP_USER} ready"
 fi
 
-if [ -n "${AUTHORIZED_KEYS:-}" ]; then
+if [ -n "${AUTH_KEYS}" ]; then
   mkdir -p /root/.ssh
-  printf '%s\n' "${AUTHORIZED_KEYS}" > /root/.ssh/authorized_keys
+  printf '%s\n' "${AUTH_KEYS}" > /root/.ssh/authorized_keys
   chmod 700 /root/.ssh
   chmod 600 /root/.ssh/authorized_keys
 fi
@@ -44,13 +48,11 @@ fi
 mkdir -p /root/apps /run/sshd
 ssh-keygen -A 2>/dev/null || true
 
-# HTTP health — Railway healthcheck
 node /usr/local/bin/health-server.js &
 
-# Keep services alive
-echo "[rafzhost] starting services"
+echo "[rafz] services up"
 while true; do
   /usr/sbin/sshd -D -e || true
-  echo "[rafzhost] restart in 2s"
+  echo "[rafz] restart 2s"
   sleep 2
 done
