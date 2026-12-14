@@ -1,5 +1,5 @@
 #!/bin/bash
-# RafzHost SSH welcome banner
+# RafzHost welcome
 # Telegram: t.me/Rafzbotz | t.me/RafzHost
 
 [ -t 1 ] || return 0 2>/dev/null || exit 0
@@ -31,7 +31,7 @@ printf '%s\n' "${C_CYAN}${C_BOLD}  ██╔══██╗██╔══██
 printf '%s\n' "${C_CYAN}${C_BOLD}  ██║  ██║██║  ██║██║     ███████╗██║  ██║╚██████╔╝███████║   ██║   ${C_RESET}"
 printf '%s\n' "${C_CYAN}${C_BOLD}  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝   ${C_RESET}"
 printf '\n'
-printf '%s\n' "${C_WHITE}${C_BOLD}          Lightweight Ubuntu SSH · Railway VPS${C_RESET}"
+printf '%s\n' "${C_WHITE}${C_BOLD}          Node runtime · PM2 ready${C_RESET}"
 printf '%s\n' "${C_YELLOW}          t.me/Rafzbotz  ·  t.me/RafzHost${C_RESET}"
 printf '\n'
 printf '%s\n' "${C_GREY}  ────────────────────────────────────────────${C_RESET}"
@@ -44,8 +44,8 @@ printf "  ${C_CYAN}Node${C_RESET}     │ ${C_WHITE}%s${C_RESET}\n" "$_node"
 printf "  ${C_CYAN}npm${C_RESET}      │ ${C_WHITE}%s${C_RESET}\n" "$_npm"
 printf "  ${C_CYAN}PM2${C_RESET}      │ ${C_WHITE}%s${C_RESET}\n" "$_pm2"
 printf '%s\n' "${C_GREY}  ────────────────────────────────────────────${C_RESET}"
-printf "  ${C_GREEN}➜${C_RESET} bots folder: ${C_YELLOW}/root/bots${C_RESET}\n"
-printf "  ${C_GREEN}➜${C_RESET} run bot   : ${C_YELLOW}pm2 start npm --name nama-bot -- start${C_RESET}\n"
-printf "  ${C_GREEN}➜${C_RESET} logs      : ${C_YELLOW}pm2 logs nama-bot${C_RESET}\n"
-printf "  ${C_GREEN}➜${C_RESET} channel   : ${C_YELLOW}t.me/RafzHost${C_RESET}\n"
+printf "  ${C_GREEN}➜${C_RESET} apps folder: ${C_YELLOW}/root/apps${C_RESET}\n"
+printf "  ${C_GREEN}➜${C_RESET} start app  : ${C_YELLOW}pm2 start npm --name myapp -- start${C_RESET}\n"
+printf "  ${C_GREEN}➜${C_RESET} logs       : ${C_YELLOW}pm2 logs myapp${C_RESET}\n"
+printf "  ${C_GREEN}➜${C_RESET} channel    : ${C_YELLOW}t.me/RafzHost${C_RESET}\n"
 printf '\n'

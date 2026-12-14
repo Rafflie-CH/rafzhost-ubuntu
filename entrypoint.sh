@@ -1,19 +1,19 @@
 #!/bin/bash
-# RafzHost entrypoint — SSH + HTTP health, never crash
+# RafzHost entrypoint — Node runtime + process manager
 set -u
 
-echo "[RafzHost] boot..."
+echo "[rafzhost] boot..."
 
 if [ -z "${ROOT_PASSWORD:-}" ]; then
   ROOT_PASSWORD="$(head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 18)"
   echo "=============================================="
-  echo "[RafzHost] ROOT_PASSWORD empty — generated:"
-  echo "[RafzHost]   ${ROOT_PASSWORD}"
-  echo "[RafzHost] Set ROOT_PASSWORD in Variables."
+  echo "[rafzhost] ROOT_PASSWORD empty — generated:"
+  echo "[rafzhost]   ${ROOT_PASSWORD}"
+  echo "[rafzhost] Set ROOT_PASSWORD in Variables."
   echo "=============================================="
 fi
 echo "root:${ROOT_PASSWORD}" | chpasswd
-echo "[RafzHost] root password applied"
+echo "[rafzhost] credential applied"
 
 if [ -n "${HOSTNAME:-}" ]; then
   echo "${HOSTNAME}" > /etc/hostname 2>/dev/null || true
@@ -31,7 +31,7 @@ if [ -n "${SSH_USERNAME:-}" ] && [ -n "${SSH_PASSWORD:-}" ] && [ "${SSH_USERNAME
     echo "${SSH_USERNAME} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/${SSH_USERNAME}" 2>/dev/null || true
     chmod 440 "/etc/sudoers.d/${SSH_USERNAME}" 2>/dev/null || true
   fi
-  echo "[RafzHost] user ${SSH_USERNAME} ready"
+  echo "[rafzhost] user ${SSH_USERNAME} ready"
 fi
 
 if [ -n "${AUTHORIZED_KEYS:-}" ]; then
@@ -41,15 +41,16 @@ if [ -n "${AUTHORIZED_KEYS:-}" ]; then
   chmod 600 /root/.ssh/authorized_keys
 fi
 
-mkdir -p /root/bots /run/sshd
+mkdir -p /root/apps /run/sshd
 ssh-keygen -A 2>/dev/null || true
 
-# HTTP health (background) — Railway healthcheck / public URL
+# HTTP health — Railway healthcheck
 node /usr/local/bin/health-server.js &
 
-echo "[RafzHost] starting sshd :22"
+# Keep services alive
+echo "[rafzhost] starting services"
 while true; do
   /usr/sbin/sshd -D -e || true
-  echo "[RafzHost] sshd exited, restart 2s"
+  echo "[rafzhost] restart in 2s"
   sleep 2
 done

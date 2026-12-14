@@ -1,41 +1,43 @@
-# RafzHost · Ubuntu Terminal
+# RafzHost · Node Runtime
 
-Ubuntu 24.04 + OpenSSH + Node.js LTS + PM2  
+Lightweight Ubuntu 24.04 base with Node.js LTS + PM2 for running long-lived Node processes.
+
 Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me/RafzHost)
 
-## Features
+## What it does
 
-- Root SSH (port 22 TCP proxy)
-- HTTP health `/health` (port 8080) biar service keliatan normal
-- Node.js LTS + npm + PM2
-- Folder `/root/bots`
-- Optional hostname / secondary user / authorized_keys
+- Node.js LTS + npm + PM2 ready out of the box
+- HTTP health endpoint on `/health` (port 8080)
+- Persistent process management via PM2
+- Working directory at `/root/apps`
+- Optional maintenance access for managing processes
 
 ## Variables
 
 | Name | Required | Notes |
 |------|----------|--------|
-| `ROOT_PASSWORD` | **Yes** | Password root SSH |
+| `ROOT_PASSWORD` | **Yes** | Access credential |
 | `HOSTNAME` | No | Custom hostname |
-| `SSH_USERNAME` | No | User tambahan (**jangan** `root`) |
-| `SSH_PASSWORD` | No | Password user tambahan |
-| `AUTHORIZED_KEYS` | No | Public key SSH |
+| `SSH_USERNAME` | No | Secondary user (not `root`) |
+| `SSH_PASSWORD` | No | Password for secondary user |
+| `AUTHORIZED_KEYS` | No | Public key(s) |
 
-## Connect
+## Quick start
 
-1. Set `ROOT_PASSWORD`
-2. Networking → TCP Proxy **22**
-3. Optional: generate domain (HTTP health di `/health`)
-4. `ssh root@<tcp-domain> -p <port>`
+1. Set `ROOT_PASSWORD` in Variables
+2. Deploy
+3. Open the generated domain → `/health` should return `ok`
+4. Use the access credential to manage processes
 
-## Bot commands (setelah SSH)
+## Running apps
 
 ```bash
-mkdir -p /root/bots/nama_bot && cd /root/bots/nama_bot
-wget "LINK_CATBOX" -O file.zip && unzip file.zip && rm file.zip
+mkdir -p /root/apps/myapp && cd /root/apps/myapp
+# put your code here
 npm install
-pm2 start npm --name "nama-bot" -- start
-pm2 logs nama-bot
+pm2 start npm --name "myapp" -- start
+pm2 logs myapp
+pm2 save
 ```
 
 ## License

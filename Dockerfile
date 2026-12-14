@@ -1,7 +1,6 @@
 # ============================================================
-# RafzHost — Ubuntu SSH for Railway
-# Ubuntu 24.04 + OpenSSH + Node LTS + PM2 + HTTP health
-# Telegram: t.me/Rafzbotz | t.me/RafzHost
+# RafzHost — lightweight Node runtime base
+# Ubuntu 24.04 · Node LTS · PM2 · process manager
 # ============================================================
 
 FROM ubuntu:24.04
@@ -31,7 +30,7 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends neofetch || true; \
     apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-RUN mkdir -p /run/sshd /root/.ssh /root/bots \
+RUN mkdir -p /run/sshd /root/.ssh /root/apps \
     && chmod 755 /run/sshd \
     && ssh-keygen -A \
     && sed -i 's/#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config \
@@ -48,11 +47,10 @@ RUN set -eux; \
     apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*; \
     node -v && npm -v && pm2 -v
 
-# Tiny health HTTP server (Railway sees normal web service)
 COPY health-server.js /usr/local/bin/health-server.js
 COPY rafz-welcome.sh /etc/profile.d/rafz-welcome.sh
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /etc/profile.d/rafz-welcome.sh /usr/local/bin/entrypoint.sh
 
-EXPOSE 22 8080
+EXPOSE 8080
 CMD ["/usr/local/bin/entrypoint.sh"]
