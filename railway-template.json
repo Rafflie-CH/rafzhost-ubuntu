@@ -1,6 +1,6 @@
 {
   "name": "RafzHost Node Runtime",
-  "description": "Ubuntu 24.04 + Node LTS + PM2. Lightweight base for long-running Node processes. Set ACCESS_KEY.",
+  "description": "Ubuntu 24.04 + Node LTS + PM2. Set ACCESS_KEY.",
   "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
   "services": {
     "rafzhost": {
@@ -27,7 +27,7 @@
         },
         "AUTH_KEYS": {
           "isOptional": true,
-          "description": "Public key(s) for key-based access"
+          "description": "Public key(s)"
         }
       }
     }

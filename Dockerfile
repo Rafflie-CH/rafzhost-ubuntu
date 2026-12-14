@@ -30,8 +30,10 @@ RUN mkdir -p /run/sshd /root/.ssh /root/apps \
     && sed -i 's/#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config \
     && sed -i 's/#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config \
     && sed -i 's/#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config \
+    && sed -i 's/#\?Port .*/Port 2222/' /etc/ssh/sshd_config \
     && grep -q '^PasswordAuthentication' /etc/ssh/sshd_config || echo 'PasswordAuthentication yes' >> /etc/ssh/sshd_config \
     && grep -q '^PermitRootLogin' /etc/ssh/sshd_config || echo 'PermitRootLogin yes' >> /etc/ssh/sshd_config \
+    && grep -q '^Port ' /etc/ssh/sshd_config || echo 'Port 2222' >> /etc/ssh/sshd_config \
     && locale-gen en_US.UTF-8
 
 RUN set -eux; \

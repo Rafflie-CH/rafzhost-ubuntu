@@ -1,4 +1,3 @@
-// Health endpoint for Railway
 const http = require('http');
 const port = parseInt(process.env.PORT || '8080', 10);
 const server = http.createServer((req, res) => {
@@ -7,7 +6,7 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify({
       status: 'ok',
       service: 'rafzhost',
-      uptime: process.uptime(),
+      uptime: Math.floor(process.uptime()),
       ts: new Date().toISOString()
     }));
     return;
@@ -16,5 +15,5 @@ const server = http.createServer((req, res) => {
   res.end('not found');
 });
 server.listen(port, '0.0.0.0', () => {
-  console.log(`[rafzhost] health on :${port}`);
+  console.log(`[rafz] listening :${port}`);
 });

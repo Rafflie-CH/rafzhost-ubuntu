@@ -14,23 +14,28 @@ Clean Ubuntu 24.04 image with Node.js LTS, npm and PM2 preinstalled. Ideal for b
 - Apps managed with PM2
 - Lightweight Node process host
 
-## Setup
+## Dependencies for RafzHost Node Runtime
 
 - Set `ACCESS_KEY` (required)
 - Optional: `HOSTNAME`, `APP_USER` + `APP_PASS`, `AUTH_KEYS`
+- Healthcheck path: `/health`
 
-### After deploy
+### Deployment Dependencies
+
+Railway workspace with available usage credits. After deploy, the service exposes an HTTP health endpoint on port 8080.
+
+### Implementation Details
 
 ```bash
 pm2 list
 node -v
 ```
 
-Health check: `GET /health` → `{"status":"ok"}`
+Health: `GET /health` → `{"status":"ok"}`
 
-## Why Railway
+## Why Deploy RafzHost Node Runtime on Railway?
 
-Railway handles build, deploy, networking and scaling so you can focus on the app.
+Railway handles build, deploy, networking and scaling so you can focus on the application. One platform for the runtime, process manager, and public endpoint without extra infrastructure setup.
 
 Telegram: t.me/Rafzbotz · t.me/RafzHost  
 © RafzHost

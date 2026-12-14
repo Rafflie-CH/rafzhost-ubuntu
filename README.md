@@ -1,38 +1,36 @@
 # RafzHost · Node Runtime
 
-Ubuntu 24.04 base image with Node.js LTS and PM2. Built for long-running Node processes.
+Ubuntu 24.04 base with Node.js LTS + PM2 for long-running processes.
 
 Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me/RafzHost)
 
 ## Features
 
-- Node.js LTS + npm + PM2 preinstalled
-- HTTP health check at `/health` (port 8080)
-- Working directory: `/root/apps`
-- Optional secondary user and key-based access
+- Node.js LTS + npm + PM2
+- HTTP health at `/health` (port 8080)
+- Working dir `/root/apps`
+- Optional secondary user + key access
 
 ## Variables
 
 | Name | Required | Notes |
 |------|----------|--------|
-| `ACCESS_KEY` | **Yes** | Main access credential (legacy: `ROOT_PASSWORD` still works) |
+| `ACCESS_KEY` | **Yes** | Main credential (legacy `ROOT_PASSWORD` still works) |
 | `HOSTNAME` | No | Custom hostname |
-| `APP_USER` | No | Secondary user name (legacy: `SSH_USERNAME`) |
-| `APP_PASS` | No | Secondary user password (legacy: `SSH_PASSWORD`) |
-| `AUTH_KEYS` | No | Public key(s) (legacy: `AUTHORIZED_KEYS`) |
+| `APP_USER` | No | Secondary user (legacy `SSH_USERNAME`) |
+| `APP_PASS` | No | Secondary password (legacy `SSH_PASSWORD`) |
+| `AUTH_KEYS` | No | Public keys (legacy `AUTHORIZED_KEYS`) |
 
 ## Deploy
 
-1. Set `ACCESS_KEY` in service Variables
-2. Deploy the service
-3. Hit the public domain on `/health` — should return `{"status":"ok"}`
-4. Use the credential to manage processes inside the container
+1. Set `ACCESS_KEY`
+2. Deploy
+3. Check `https://your-domain/health` → `{"status":"ok"}`
 
 ## Run an app
 
 ```bash
 mkdir -p /root/apps/myapp && cd /root/apps/myapp
-# drop your code
 npm install
 pm2 start npm --name myapp -- start
 pm2 logs myapp
