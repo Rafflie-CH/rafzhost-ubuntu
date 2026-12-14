@@ -17,23 +17,13 @@ RUN set -eux; \
       ca-certificates curl wget gnupg locales sudo \
       git vim nano unzip \
       net-tools iputils-ping htop tmux \
-      openssh-server \
     || apt-get install -y --no-install-recommends \
       ca-certificates curl wget gnupg locales sudo \
-      git vim nano unzip net-tools iputils-ping openssh-server; \
+      git vim nano unzip net-tools iputils-ping; \
     apt-get install -y --no-install-recommends neofetch || true; \
     apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-RUN mkdir -p /run/sshd /root/.ssh /root/apps \
-    && chmod 755 /run/sshd \
-    && ssh-keygen -A \
-    && sed -i 's/#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config \
-    && sed -i 's/#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config \
-    && sed -i 's/#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config \
-    && sed -i 's/#\?Port .*/Port 2222/' /etc/ssh/sshd_config \
-    && grep -q '^PasswordAuthentication' /etc/ssh/sshd_config || echo 'PasswordAuthentication yes' >> /etc/ssh/sshd_config \
-    && grep -q '^PermitRootLogin' /etc/ssh/sshd_config || echo 'PermitRootLogin yes' >> /etc/ssh/sshd_config \
-    && grep -q '^Port ' /etc/ssh/sshd_config || echo 'Port 2222' >> /etc/ssh/sshd_config \
+RUN mkdir -p /root/apps /root/.config \
     && locale-gen en_US.UTF-8
 
 RUN set -eux; \
