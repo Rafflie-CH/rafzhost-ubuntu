@@ -17,23 +17,23 @@ Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me
 |------|----------|--------|
 | `ACCESS_KEY` | **Yes** | Main credential (legacy `ROOT_PASSWORD` works) |
 | `HOSTNAME` | No | Custom hostname |
-| `APP_USER` | No | Secondary user (legacy `SSH_USERNAME`) |
-| `APP_PASS` | No | Secondary password (legacy `SSH_PASSWORD`) |
-| `AUTH_KEYS` | No | Public keys (legacy `AUTHORIZED_KEYS`) |
+| `APP_USER` | No | Secondary user |
+| `APP_PASS` | No | Secondary password |
+| `AUTH_KEYS` | No | Public keys |
 
 ## Deploy
 
 1. Set `ACCESS_KEY`
 2. Deploy
-3. Check `https://your-domain/health` → `{"status":"ok"}`
-4. Networking → add **TCP Proxy port 2222**
+3. `https://your-domain/health` → `{"status":"ok"}`
+4. Networking → TCP Proxy **2222**
 5. Connect:
 
 ```bash
 ssh root@<tcp-host> -p <tcp-port>
 ```
 
-Password = value of `ACCESS_KEY`
+Password = `ACCESS_KEY`
 
 ## Run an app
 
