@@ -23,7 +23,7 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends neofetch || true; \
     apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-RUN mkdir -p /root/apps /root/.config /var/lib/misc \
+RUN mkdir -p /root/apps /root/.config \
     && locale-gen en_US.UTF-8
 
 RUN set -eux; \
