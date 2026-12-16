@@ -23,18 +23,6 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends neofetch || true; \
     apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-# ttyd (web terminal) — static binary, no package noise
-RUN set -eux; \
-    ARCH="$(uname -m)"; \
-    case "$ARCH" in \
-      x86_64) TTYD_URL="https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.x86_64" ;; \
-      aarch64|arm64) TTYD_URL="https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.aarch64" ;; \
-      *) TTYD_URL="https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.x86_64" ;; \
-    esac; \
-    curl -fsSL "$TTYD_URL" -o /usr/local/bin/ttyd; \
-    chmod +x /usr/local/bin/ttyd; \
-    /usr/local/bin/ttyd --version || true
-
 RUN mkdir -p /root/apps /root/.config \
     && locale-gen en_US.UTF-8
 
