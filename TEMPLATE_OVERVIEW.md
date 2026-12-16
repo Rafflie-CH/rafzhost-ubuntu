@@ -1,28 +1,27 @@
 # Deploy and Host RafzHost Node Runtime on Railway
 
-Lightweight **Ubuntu 24.04 + Node.js LTS + PM2** base for Railway. Fast deploy, minimal image, ready for long-running Node processes.
+Lightweight **Ubuntu 24.04 + Node.js LTS + PM2** base for Railway, with a browser terminal on the public URL.
 
 ![RafzHost](https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg)
 
 ## About Hosting RafzHost
 
-Clean Ubuntu 24.04 image with Node.js LTS, npm and PM2 preinstalled. Ideal for bots, workers, and small Node services that need a persistent process manager.
+Clean Ubuntu 24.04 image with Node.js LTS, npm, PM2 and a web terminal. Ideal for bots, workers, and small Node services that need a persistent process manager and occasional shell access from the browser.
 
 ## Common Use Cases
 
 - Long-running Node bots and workers
 - Apps managed with PM2
-- Lightweight Node process host
+- Lightweight Node process host with browser terminal
 
 ## Dependencies for RafzHost Node Runtime
 
-- Set `ACCESS_KEY` (required)
-- Optional: `HOSTNAME`, `APP_USER` + `APP_PASS`, `AUTH_KEYS`
-- Healthcheck path: `/health`
+- Set `ACCESS_KEY` (required) — this is the terminal login password
+- Optional: `HOSTNAME`, `APP_USER` + `APP_PASS`
 
 ### Deployment Dependencies
 
-Railway workspace with available usage credits. After deploy, the service exposes an HTTP health endpoint on port 8080.
+Railway workspace with available usage credits. After deploy, open the public domain in a browser and sign in with user `root` and password `ACCESS_KEY`.
 
 ### Implementation Details
 
@@ -31,7 +30,7 @@ pm2 list
 node -v
 ```
 
-Health: `GET /health` → `{"status":"ok"}`
+Open the service URL → browser terminal.
 
 ## Why Deploy RafzHost Node Runtime on Railway?
 

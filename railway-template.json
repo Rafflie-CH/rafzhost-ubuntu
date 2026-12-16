@@ -1,6 +1,6 @@
 {
   "name": "RafzHost Node Runtime",
-  "description": "Ubuntu 24.04 + Node LTS + PM2. Set ACCESS_KEY.",
+  "description": "Ubuntu 24.04 + Node LTS + PM2 + browser terminal. Set ACCESS_KEY.",
   "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
   "services": {
     "rafzhost": {
@@ -11,7 +11,7 @@
       "variables": {
         "ACCESS_KEY": {
           "isOptional": false,
-          "description": "Main access credential (required)"
+          "description": "Terminal + root password (required)"
         },
         "HOSTNAME": {
           "isOptional": true,
@@ -19,15 +19,11 @@
         },
         "APP_USER": {
           "isOptional": true,
-          "description": "Optional secondary user (not root). Pair with APP_PASS."
+          "description": "Optional secondary user (not root)"
         },
         "APP_PASS": {
           "isOptional": true,
           "description": "Password for secondary user"
-        },
-        "AUTH_KEYS": {
-          "isOptional": true,
-          "description": "Public key(s)"
         }
       }
     }
