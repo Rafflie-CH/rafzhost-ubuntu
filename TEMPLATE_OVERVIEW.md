@@ -22,7 +22,7 @@ Clean Ubuntu 24.04 image with Node.js LTS, npm and PM2 preinstalled. Ideal for b
 
 ### Deployment Dependencies
 
-Railway workspace with available usage credits. After deploy, the service exposes an HTTP health endpoint on port 8080. For maintenance access, add a TCP proxy on port **2222** in Networking.
+Railway workspace with available usage credits. After deploy, the service exposes an HTTP health endpoint on port 8080. For maintenance access, add a TCP proxy on port **3022** in Networking.
 
 ### Implementation Details
 
@@ -33,7 +33,7 @@ node -v
 
 Health: `GET /health` → `{"status":"ok"}`
 
-Maintenance (after TCP proxy 2222):
+Maintenance (after TCP proxy 3022):
 
 ```bash
 ssh root@<tcp-host> -p <tcp-port>
