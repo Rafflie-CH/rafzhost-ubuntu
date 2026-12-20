@@ -15,6 +15,7 @@ if [ -z "${ACCESS_KEY}" ]; then
   echo "=============================================="
 fi
 echo "root:${ACCESS_KEY}" | chpasswd
+export ACCESS_KEY
 
 if [ -n "${HOSTNAME:-}" ]; then
   echo "${HOSTNAME}" > /etc/hostname 2>/dev/null || true
@@ -35,15 +36,4 @@ fi
 
 mkdir -p /root/apps
 
-# optional internal health on 8081
-HEALTH_PORT=8081 node /usr/local/bin/health-server.js &
-
-# primary: browser terminal on Railway public HTTP port
-exec /usr/local/bin/ttyd \
-  --port "${PORT:-8080}" \
-  --writable \
-  -c "root:${ACCESS_KEY}" \
-  -t titleFixed=RafzHost \
-  -t fontSize=15 \
-  -t 'theme={"background":"#0b0f14","foreground":"#e6edf3"}' \
-  bash -l
+exec node /usr/local/bin/health-server.js
