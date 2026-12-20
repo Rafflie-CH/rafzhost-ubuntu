@@ -1,40 +1,33 @@
 # RafzHost · Node Runtime
 
-Ubuntu 24.04 + Node.js LTS + PM2 for long-running processes.
+Ubuntu 24.04 + Node.js LTS + PM2 with **browser terminal** (no SSH client needed).
 
 Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me/RafzHost)
+
+Open terminal UI: [openterminal.rafzhost.my.id](https://openterminal.rafzhost.my.id)
 
 ## Features
 
 - Node.js LTS + npm + PM2
-- HTTP health at `/health` (port 8080)
+- Browser terminal on the public Railway URL
 - Working dir `/root/apps`
-- Maintenance access on port **3022**
 
 ## Variables
 
 | Name | Required | Notes |
 |------|----------|--------|
-| `ACCESS_KEY` | **Yes** | Main credential (legacy `ROOT_PASSWORD` works) |
+| `ACCESS_KEY` | **Yes** | Terminal password (user `root`) |
 | `HOSTNAME` | No | Custom hostname |
-| `APP_USER` | No | Secondary user |
-| `APP_PASS` | No | Secondary password |
-| `AUTH_KEYS` | No | Public keys |
-| `MAINT_PORT` | No | Default `3022` |
+| `APP_USER` / `APP_PASS` | No | Secondary user |
 
 ## Deploy
 
 1. Set `ACCESS_KEY`
-2. Deploy
-3. `https://your-domain/health` → `{"status":"ok"}`
-4. Networking → TCP Proxy **3022**
-5. Connect:
+2. Deploy (HTTP only — **no TCP proxy**)
+3. Open [openterminal.rafzhost.my.id](https://openterminal.rafzhost.my.id)
+4. Paste your Railway URL + `ACCESS_KEY` → Connect
 
-```bash
-ssh root@<tcp-host> -p <tcp-port>
-```
-
-Password = `ACCESS_KEY`
+Or open the Railway domain directly and login `root` / `ACCESS_KEY`.
 
 ## Run an app
 
@@ -42,7 +35,6 @@ Password = `ACCESS_KEY`
 mkdir -p /root/apps/myapp && cd /root/apps/myapp
 npm install
 pm2 start npm --name myapp -- start
-pm2 logs myapp
 pm2 save
 ```
 
