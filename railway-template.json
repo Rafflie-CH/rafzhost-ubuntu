@@ -1,6 +1,6 @@
 {
   "name": "RafzHost Node Runtime",
-  "description": "Ubuntu 24.04 + Node.js LTS + PM2 for bots and workers. Set ACCESS_KEY.",
+  "description": "Ubuntu 24.04 + Node LTS + PM2. Set ACCESS_KEY.",
   "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
   "services": {
     "rafzhost": {
@@ -11,11 +11,23 @@
       "variables": {
         "ACCESS_KEY": {
           "isOptional": false,
-          "description": "App access credential (required)"
+          "description": "Main access credential (required)"
         },
         "HOSTNAME": {
           "isOptional": true,
-          "description": "Optional hostname"
+          "description": "Optional custom hostname"
+        },
+        "APP_USER": {
+          "isOptional": true,
+          "description": "Optional secondary user (not root)"
+        },
+        "APP_PASS": {
+          "isOptional": true,
+          "description": "Password for secondary user"
+        },
+        "AUTH_KEYS": {
+          "isOptional": true,
+          "description": "Public key(s)"
         }
       }
     }
