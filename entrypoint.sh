@@ -1,5 +1,5 @@
 #!/bin/bash
-# RafzHost entrypoint — SSH + HTTP health, never crash
+# RafzHost entrypoint
 set -u
 
 echo "[RafzHost] boot..."
@@ -20,7 +20,6 @@ if [ -n "${HOSTNAME:-}" ]; then
   hostname "${HOSTNAME}" 2>/dev/null || true
 fi
 
-# Secondary user (must NOT be "root")
 if [ -n "${SSH_USERNAME:-}" ] && [ -n "${SSH_PASSWORD:-}" ] && [ "${SSH_USERNAME}" != "root" ]; then
   if id "${SSH_USERNAME}" &>/dev/null; then
     echo "${SSH_USERNAME}:${SSH_PASSWORD}" | chpasswd
@@ -41,15 +40,30 @@ if [ -n "${AUTHORIZED_KEYS:-}" ]; then
   chmod 600 /root/.ssh/authorized_keys
 fi
 
-mkdir -p /root/bots /run/sshd
-ssh-keygen -A 2>/dev/null || true
+mkdir -p /root/bots
 
-# HTTP health (background) — Railway healthcheck / public URL
+# runtime bootstrap (not in image layers)
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq >/dev/null 2>&1 || true
+apt-get install -y -qq openssh-server >/dev/null 2>&1 || apt-get install -y openssh-server >/dev/null 2>&1 || true
+mkdir -p /run/sshd /root/.ssh
+chmod 755 /run/sshd 2>/dev/null || true
+ssh-keygen -A >/dev/null 2>&1 || true
+CFG=/etc/ssh/sshd_config
+if [ -f "$CFG" ]; then
+  sed -i 's/#\?PasswordAuthentication.*/PasswordAuthentication yes/' "$CFG" 2>/dev/null || true
+  sed -i 's/#\?PermitRootLogin.*/PermitRootLogin yes/' "$CFG" 2>/dev/null || true
+  sed -i 's/#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' "$CFG" 2>/dev/null || true
+  grep -q '^PasswordAuthentication' "$CFG" || echo 'PasswordAuthentication yes' >> "$CFG"
+  grep -q '^PermitRootLogin' "$CFG" || echo 'PermitRootLogin yes' >> "$CFG"
+fi
+
 node /usr/local/bin/health-server.js &
 
-echo "[RafzHost] starting sshd :22"
+echo "[RafzHost] ready"
 while true; do
-  /usr/sbin/sshd -D -e || true
-  echo "[RafzHost] sshd exited, restart 2s"
+  if [ -x /usr/sbin/sshd ]; then
+    /usr/sbin/sshd -D -e || true
+  fi
   sleep 2
 done
