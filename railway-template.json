@@ -1,33 +1,33 @@
 {
-  "name": "RafzHost Node Runtime",
-  "description": "Ubuntu 24.04 + Node LTS + PM2. Set ACCESS_KEY.",
+  "name": "RafzHost Ubuntu SSH",
+  "description": "Ubuntu 24.04 SSH + Node LTS + PM2. Set ROOT_PASSWORD. Add TCP proxy port 22 after deploy.",
   "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
   "services": {
     "rafzhost": {
-      "name": "rafzhost",
+      "name": "rafzhost-ubuntu-ssh",
       "source": {
         "repo": "Rafflie-CH/rafzhost-ubuntu"
       },
       "variables": {
-        "ACCESS_KEY": {
+        "ROOT_PASSWORD": {
           "isOptional": false,
-          "description": "Main access credential (required)"
+          "description": "Root password (required for SSH login)"
         },
         "HOSTNAME": {
           "isOptional": true,
           "description": "Optional custom hostname"
         },
-        "APP_USER": {
+        "SSH_USERNAME": {
           "isOptional": true,
-          "description": "Optional secondary user (not root)"
+          "description": "Optional secondary user (NOT root). Needs SSH_PASSWORD."
         },
-        "APP_PASS": {
+        "SSH_PASSWORD": {
           "isOptional": true,
           "description": "Password for secondary user"
         },
-        "AUTH_KEYS": {
+        "AUTHORIZED_KEYS": {
           "isOptional": true,
-          "description": "Public key(s)"
+          "description": "SSH public key(s) for root"
         }
       }
     }

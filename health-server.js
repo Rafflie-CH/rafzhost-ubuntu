@@ -1,3 +1,4 @@
+// Minimal health endpoint for Railway (HTTP)
 const http = require('http');
 const port = parseInt(process.env.PORT || '8080', 10);
 const server = http.createServer((req, res) => {
@@ -5,8 +6,8 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       status: 'ok',
-      service: 'rafzhost',
-      uptime: Math.floor(process.uptime()),
+      service: 'RafzHost',
+      ssh: 22,
       ts: new Date().toISOString()
     }));
     return;
@@ -15,5 +16,5 @@ const server = http.createServer((req, res) => {
   res.end('not found');
 });
 server.listen(port, '0.0.0.0', () => {
-  console.log(`[rafz] health :${port}`);
+  console.log(`[RafzHost] health HTTP on :${port}`);
 });

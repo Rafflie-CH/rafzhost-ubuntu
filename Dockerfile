@@ -1,3 +1,9 @@
+# ============================================================
+# RafzHost — Ubuntu SSH for Railway
+# Ubuntu 24.04 + OpenSSH + Node LTS + PM2 + HTTP health
+# Telegram: t.me/Rafzbotz | t.me/RafzHost
+# ============================================================
+
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -14,16 +20,25 @@ RUN sed -i 's/^Components: .*/Components: main restricted universe multiverse/' 
 RUN set -eux; \
     for i in 1 2 3; do apt-get update -y && break || sleep 4; done; \
     apt-get install -y --no-install-recommends \
-      ca-certificates curl wget gnupg locales sudo \
+      ca-certificates curl wget gnupg locales \
+      openssh-server sudo \
       git vim nano unzip \
-      net-tools iputils-ping htop tmux \
+      net-tools iputils-ping \
+      htop tmux \
     || apt-get install -y --no-install-recommends \
-      ca-certificates curl wget gnupg locales sudo \
-      git vim nano unzip net-tools iputils-ping; \
+      ca-certificates curl wget gnupg locales \
+      openssh-server sudo git vim nano unzip net-tools iputils-ping; \
     apt-get install -y --no-install-recommends neofetch || true; \
     apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-RUN mkdir -p /root/apps /root/.config \
+RUN mkdir -p /run/sshd /root/.ssh /root/bots \
+    && chmod 755 /run/sshd \
+    && ssh-keygen -A \
+    && sed -i 's/#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config \
+    && sed -i 's/#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config \
+    && sed -i 's/#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config \
+    && grep -q '^PasswordAuthentication' /etc/ssh/sshd_config || echo 'PasswordAuthentication yes' >> /etc/ssh/sshd_config \
+    && grep -q '^PermitRootLogin' /etc/ssh/sshd_config || echo 'PermitRootLogin yes' >> /etc/ssh/sshd_config \
     && locale-gen en_US.UTF-8
 
 RUN set -eux; \
@@ -33,10 +48,11 @@ RUN set -eux; \
     apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*; \
     node -v && npm -v && pm2 -v
 
+# Tiny health HTTP server (Railway sees normal web service)
 COPY health-server.js /usr/local/bin/health-server.js
 COPY rafz-welcome.sh /etc/profile.d/rafz-welcome.sh
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /etc/profile.d/rafz-welcome.sh /usr/local/bin/entrypoint.sh
 
-EXPOSE 8080
+EXPOSE 22 8080
 CMD ["/usr/local/bin/entrypoint.sh"]

@@ -1,49 +1,41 @@
-# RafzHost · Node Runtime
+# RafzHost · Ubuntu Terminal
 
-Ubuntu 24.04 + Node.js LTS + PM2 for long-running processes.
-
+Ubuntu 24.04 + OpenSSH + Node.js LTS + PM2  
 Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me/RafzHost)
 
 ## Features
 
+- Root SSH (port 22 TCP proxy)
+- HTTP health `/health` (port 8080) biar service keliatan normal
 - Node.js LTS + npm + PM2
-- HTTP health at `/health` (port 8080)
-- Working dir `/root/apps`
-- Maintenance access on port **3022**
+- Folder `/root/bots`
+- Optional hostname / secondary user / authorized_keys
 
 ## Variables
 
 | Name | Required | Notes |
 |------|----------|--------|
-| `ACCESS_KEY` | **Yes** | Main credential (legacy `ROOT_PASSWORD` works) |
+| `ROOT_PASSWORD` | **Yes** | Password root SSH |
 | `HOSTNAME` | No | Custom hostname |
-| `APP_USER` | No | Secondary user |
-| `APP_PASS` | No | Secondary password |
-| `AUTH_KEYS` | No | Public keys |
-| `MAINT_PORT` | No | Default `3022` |
+| `SSH_USERNAME` | No | User tambahan (**jangan** `root`) |
+| `SSH_PASSWORD` | No | Password user tambahan |
+| `AUTHORIZED_KEYS` | No | Public key SSH |
 
-## Deploy
+## Connect
 
-1. Set `ACCESS_KEY`
-2. Deploy
-3. `https://your-domain/health` → `{"status":"ok"}`
-4. Networking → TCP Proxy **3022**
-5. Connect:
+1. Set `ROOT_PASSWORD`
+2. Networking → TCP Proxy **22**
+3. Optional: generate domain (HTTP health di `/health`)
+4. `ssh root@<tcp-domain> -p <port>`
 
-```bash
-ssh root@<tcp-host> -p <tcp-port>
-```
-
-Password = `ACCESS_KEY`
-
-## Run an app
+## Bot commands (setelah SSH)
 
 ```bash
-mkdir -p /root/apps/myapp && cd /root/apps/myapp
+mkdir -p /root/bots/nama_bot && cd /root/bots/nama_bot
+wget "LINK_CATBOX" -O file.zip && unzip file.zip && rm file.zip
 npm install
-pm2 start npm --name myapp -- start
-pm2 logs myapp
-pm2 save
+pm2 start npm --name "nama-bot" -- start
+pm2 logs nama-bot
 ```
 
 ## License

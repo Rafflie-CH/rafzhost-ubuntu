@@ -1,47 +1,42 @@
-# Deploy and Host RafzHost Node Runtime on Railway
+# Deploy and Host RafzHost Ubuntu SSH on Railway
 
-Lightweight **Ubuntu 24.04 + Node.js LTS + PM2** base for Railway. Fast deploy, minimal image, ready for long-running Node processes.
+Ultra-light **Ubuntu 24.04 Terminal server** for Railway. Root access, Node.js 22 + PM2, neofetch. Fast deploy, minimal image.
 
 ![RafzHost](https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg)
 
-## About Hosting RafzHost
+## About Hosting RafzHost Ubuntu SSH
 
-Clean Ubuntu 24.04 image with Node.js LTS, npm and PM2 preinstalled. Ideal for bots, workers, and small Node services that need a persistent process manager.
+Clean Ubuntu 24.04, root login, optional secondary user, Node.js LTS, PM2 and neofetch. Ideal for bots, scripts, or a lightweight remote shell on Railway.
 
 ## Common Use Cases
 
-- Long-running Node bots and workers
-- Apps managed with PM2
-- Lightweight Node process host
+- For bots and automation
+- Node.js apps managed with PM2
+- Temporary cloud shell / dev environment
 
-## Dependencies for RafzHost Node Runtime
+## Dependencies for RafzHost Ubuntu SSH
 
-- Set `ACCESS_KEY` (required)
-- Optional: `HOSTNAME`, `APP_USER` + `APP_PASS`, `AUTH_KEYS`
-- Healthcheck path: `/health`
+- Set `ROOT_PASSWORD` (required)
+- After deploy, open **TCP Proxy on port 22** (add manually in Networking)
+- Optional: `HOSTNAME`, `SSH_USERNAME` + `SSH_PASSWORD`, `AUTHORIZED_KEYS`
 
 ### Deployment Dependencies
 
-Railway workspace with available usage credits. After deploy, the service exposes an HTTP health endpoint on port 8080. For maintenance access, add a TCP proxy on port **3022** in Networking.
+Ensure your Railway workspace has sufficient credits. In the service Networking tab, add a TCP proxy on port **22**.
 
 ### Implementation Details
 
 ```bash
-pm2 list
-node -v
-```
-
-Health: `GET /health` → `{"status":"ok"}`
-
-Maintenance (after TCP proxy 3022):
-
-```bash
 ssh root@<tcp-host> -p <tcp-port>
+pm2 list
+neofetch
 ```
 
-## Why Deploy RafzHost Node Runtime on Railway?
+## Why Deploy RafzHost Ubuntu SSH on Railway?
 
-Railway handles build, deploy, networking and scaling so you can focus on the application. One platform for the runtime, process manager, and public endpoint without extra infrastructure setup.
+Railway is a singular platform to deploy your infrastructure stack. Railway will host your infrastructure so you do not have to deal with configuration, while allowing you to vertically and horizontally scale it.
+
+By deploying RafzHost Ubuntu SSH on Railway, you are one step closer to supporting a complete full-stack application with minimal burden.
 
 Telegram: t.me/Rafzbotz · t.me/RafzHost  
 © RafzHost
