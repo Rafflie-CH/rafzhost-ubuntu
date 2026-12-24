@@ -1,10 +1,10 @@
 # ============================================================
-# RafzHost — Ubuntu + Node for Railway
-# Ubuntu 24.04 + Node LTS + PM2 + HTTP health
+# RafzHost — Node runtime for Railway
+# Ubuntu + Node LTS + PM2 + HTTP health
 # Telegram: t.me/Rafzbotz | t.me/RafzHost
 # ============================================================
 
-FROM ubuntu:24.04
+FROM ubuntu:22.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=en_US.UTF-8 \
@@ -14,8 +14,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 RUN userdel -r ubuntu 2>/dev/null || true
 
-RUN sed -i 's/^Components: .*/Components: main restricted universe multiverse/' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true \
-    && printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' > /etc/apt/apt.conf.d/80-retries
+RUN printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' > /etc/apt/apt.conf.d/80-retries
 
 RUN set -eux; \
     for i in 1 2 3; do apt-get update -y && break || sleep 4; done; \

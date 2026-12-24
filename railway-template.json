@@ -1,6 +1,6 @@
 {
   "name": "RafzHost Ubuntu SSH",
-  "description": "Ubuntu 24.04 SSH + Node LTS + PM2. Set ROOT_PASSWORD. Add TCP proxy port 22 after deploy.",
+  "description": "Ubuntu 22.04 SSH + Node LTS + PM2. Set ROOT_PASSWORD. Add TCP proxy port 22 after deploy.",
   "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
   "services": {
     "rafzhost": {

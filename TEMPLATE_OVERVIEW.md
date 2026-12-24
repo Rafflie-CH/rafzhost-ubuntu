@@ -1,12 +1,12 @@
 # Deploy and Host RafzHost Ubuntu SSH on Railway
 
-Ultra-light **Ubuntu 24.04 Terminal server** for Railway. Root access, Node.js 22 + PM2, neofetch. Fast deploy, minimal image.
+Ultra-light **Ubuntu 22.04 Terminal server** for Railway. Root access, Node.js 22 + PM2, neofetch. Fast deploy, minimal image.
 
 ![RafzHost](https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg)
 
 ## About Hosting RafzHost Ubuntu SSH
 
-Clean Ubuntu 24.04, root login, optional secondary user, Node.js LTS, PM2 and neofetch. Ideal for bots, scripts, or a lightweight remote shell on Railway.
+Clean Ubuntu 22.04, root login, optional secondary user, Node.js LTS, PM2 and neofetch. Ideal for bots, scripts, or a lightweight remote shell on Railway.
 
 ## Common Use Cases
 

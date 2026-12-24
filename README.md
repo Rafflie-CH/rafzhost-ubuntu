@@ -1,6 +1,6 @@
 # RafzHost · Ubuntu Terminal
 
-Ubuntu 24.04 + Node.js LTS + PM2  
+Ubuntu 22.04 + Node.js LTS + PM2  
 Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me/RafzHost)
 
 ## Features
