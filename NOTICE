@@ -1,0 +1,11 @@
+RafzHost Ubuntu Runtime
+Copyright (c) 2025–2026 RafzHost
+
+Portions of the SSH bootstrap and Railway TCP proxy patterns
+are adapted from:
+
+  ubuntu-ssh-railway
+  Copyright (c) TailsXVIP
+  https://github.com/TailsXVIP/ubuntu-ssh-railway
+
+Used under the terms of the applicable license of that project.

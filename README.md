@@ -50,3 +50,5 @@ No need to reinstall Node/PM2 after deploy.
 ## License
 
 MIT · RafzHost
+
+Portions adapted from [TailsXVIP/ubuntu-ssh-railway](https://github.com/TailsXVIP/ubuntu-ssh-railway). See `NOTICE`.
