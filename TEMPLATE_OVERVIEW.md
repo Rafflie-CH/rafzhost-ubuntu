@@ -19,11 +19,10 @@ Clean Ubuntu 24.04 image with OpenSSH, Node.js LTS, npm and PM2. SSH listens on 
 - Set `SSH_PASSWORD` (required)
 - Optional: `SSH_PORT` (default 2222), `SSH_USER` (default root), `HOSTNAME`, `AUTHORIZED_KEYS`
 - After deploy: TCP Proxy → application port **2222**
-- Healthcheck path: `/health`
 
 ### Deployment Dependencies
 
-Railway project with usage credits. Add a TCP proxy targeting internal port 2222. Public HTTP domain serves `/health`.
+Railway project with usage credits. Add a TCP proxy targeting internal port 2222. Public HTTP domain optional on port 8080.
 
 ### Implementation Details
 
@@ -31,7 +30,7 @@ Railway project with usage credits. Add a TCP proxy targeting internal port 2222
 ssh -p <TCP_PROXY_PORT> root@<TCP_PROXY_HOST>
 pm2 list
 node -v
-curl http://localhost:8080/health
+curl http://localhost:8080/
 ```
 
 ## Why Deploy RafzHost Ubuntu Runtime on Railway?

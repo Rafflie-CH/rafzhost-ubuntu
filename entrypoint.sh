@@ -1,7 +1,6 @@
 #!/bin/sh
 set -eu
 
-# Password: SSH_PASSWORD preferred, ROOT_PASSWORD accepted as alias
 PASS="${SSH_PASSWORD:-${ROOT_PASSWORD:-}}"
 if [ -z "$PASS" ]; then
   PASS="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 20)"
@@ -60,9 +59,10 @@ if [ -f "$CFG" ]; then
   grep -q '^Port ' "$CFG" || echo "Port ${SSH_PORT}" >> "$CFG"
 fi
 
-export SSH_PORT
-export SSH_USER
+export SSH_PORT SSH_USER
 
-node /usr/local/bin/health-server.js &
+if command -v node >/dev/null 2>&1; then
+  node /usr/local/bin/health-server.js >/dev/null 2>&1 &
+fi
 
 exec /usr/sbin/sshd -D -e -p "${SSH_PORT}"

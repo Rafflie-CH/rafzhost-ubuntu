@@ -28,7 +28,7 @@ Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me
 
 1. Set **`SSH_PASSWORD`**
 2. Networking → **TCP Proxy** → application port **`2222`** (same as `SSH_PORT`)
-3. HTTP domain (auto) → `/health` returns JSON
+3. HTTP domain optional (port 8080)
 4. Connect:
 
 ```bash

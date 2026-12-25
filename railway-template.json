@@ -1,6 +1,6 @@
 {
   "name": "RafzHost Ubuntu Runtime",
-  "description": "Ubuntu 24.04 + Node LTS + PM2 + OpenSSH. Set SSH_PASSWORD. TCP proxy → 2222. HTTP /health on 8080.",
+  "description": "Ubuntu 24.04 + Node LTS + PM2 + OpenSSH. Set SSH_PASSWORD. TCP proxy \u2192 2222. HTTP on 8080.",
   "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
   "services": {
     "rafzhost": {
