@@ -1,33 +1,39 @@
 {
-  "name": "RafzHost Ubuntu SSH",
-  "description": "Ubuntu 22.04 SSH + Node LTS + PM2. Set ROOT_PASSWORD. Add TCP proxy port 22 after deploy.",
+  "name": "RafzHost Ubuntu Runtime",
+  "description": "Ubuntu 24.04 + Node LTS + PM2 + OpenSSH. Set SSH_PASSWORD. TCP proxy → 2222. HTTP /health on 8080.",
   "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
   "services": {
     "rafzhost": {
-      "name": "rafzhost-ubuntu-ssh",
+      "name": "ubuntu-runtime",
       "source": {
         "repo": "Rafflie-CH/rafzhost-ubuntu"
       },
       "variables": {
-        "ROOT_PASSWORD": {
+        "SSH_PASSWORD": {
           "isOptional": false,
-          "description": "Root password (required for SSH login)"
+          "description": "Login password (required). Used for SSH_USER / root."
+        },
+        "SSH_PORT": {
+          "isOptional": true,
+          "defaultValue": "2222",
+          "description": "Internal SSH listen port. Point Railway TCP proxy to this port (default 2222)."
+        },
+        "SSH_USER": {
+          "isOptional": true,
+          "defaultValue": "root",
+          "description": "SSH login user (default root)."
         },
         "HOSTNAME": {
           "isOptional": true,
-          "description": "Optional custom hostname"
-        },
-        "SSH_USERNAME": {
-          "isOptional": true,
-          "description": "Optional secondary user (NOT root). Needs SSH_PASSWORD."
-        },
-        "SSH_PASSWORD": {
-          "isOptional": true,
-          "description": "Password for secondary user"
+          "description": "Optional container hostname."
         },
         "AUTHORIZED_KEYS": {
           "isOptional": true,
-          "description": "SSH public key(s) for root"
+          "description": "Optional SSH public key(s) for key login."
+        },
+        "ROOT_PASSWORD": {
+          "isOptional": true,
+          "description": "Alias for SSH_PASSWORD (optional if SSH_PASSWORD is set)."
         }
       }
     }

@@ -1,42 +1,51 @@
-# RafzHost · Ubuntu Terminal
+# RafzHost · Ubuntu Runtime
 
-Ubuntu 22.04 + Node.js LTS + PM2  
+Ubuntu 24.04 + Node.js LTS + PM2 + OpenSSH for Railway.
+
 Telegram: [t.me/Rafzbotz](https://t.me/Rafzbotz) · [t.me/RafzHost](https://t.me/RafzHost)
 
 ## Features
 
-- Root access (TCP proxy **22** — add manually after deploy)
-- HTTP health `/health` (port 8080)
-- Node.js LTS + npm + PM2
-- Folder `/root/bots`
-- Optional hostname / secondary user / authorized_keys
+- OpenSSH (listen **2222** by default — set TCP proxy to **2222**)
+- HTTP `/health` on port **8080** (Railway public HTTP domain)
+- Node.js LTS + npm + **PM2** preinstalled
+- `/root/bots` + `/root/apps` ready
+- git, curl, vim, nano, htop, tmux, neofetch
+- Optional hostname / authorized_keys / secondary user
 
 ## Variables
 
-| Name | Required | Notes |
-|------|----------|--------|
-| `ROOT_PASSWORD` | **Yes** | Password root |
-| `HOSTNAME` | No | Custom hostname |
-| `SSH_USERNAME` | No | User tambahan (**jangan** `root`) |
-| `SSH_PASSWORD` | No | Password user tambahan |
-| `AUTHORIZED_KEYS` | No | Public key |
+| Name | Required | Default | Notes |
+|------|----------|---------|--------|
+| `SSH_PASSWORD` | **Yes** | — | Login password |
+| `SSH_PORT` | No | `2222` | Internal SSH port — **TCP proxy must match** |
+| `SSH_USER` | No | `root` | Login user |
+| `HOSTNAME` | No | — | Custom hostname |
+| `AUTHORIZED_KEYS` | No | — | Public key(s) |
+| `ROOT_PASSWORD` | No | — | Alias of `SSH_PASSWORD` |
 
-## Connect
+## Deploy
 
-1. Set `ROOT_PASSWORD`
-2. Networking → TCP Proxy **22** (manual)
-3. Optional: domain HTTP untuk `/health`
-4. `ssh root@<tcp-host> -p <port>`
-
-## Bot commands
+1. Set **`SSH_PASSWORD`**
+2. Networking → **TCP Proxy** → application port **`2222`** (same as `SSH_PORT`)
+3. HTTP domain (auto) → `/health` returns JSON
+4. Connect:
 
 ```bash
-mkdir -p /root/bots/nama_bot && cd /root/bots/nama_bot
-wget "LINK" -O file.zip && unzip file.zip && rm file.zip
-npm install
-pm2 start npm --name "nama-bot" -- start
-pm2 logs nama-bot
+ssh -p <RAILWAY_TCP_PROXY_PORT> root@<RAILWAY_TCP_PROXY_DOMAIN>
 ```
+
+## After login (already installed)
+
+```bash
+node -v
+pm2 -v
+mkdir -p /root/bots/mybot && cd /root/bots/mybot
+pm2 start app.js --name mybot
+pm2 save
+```
+
+No need to reinstall Node/PM2 after deploy.
 
 ## License
 
