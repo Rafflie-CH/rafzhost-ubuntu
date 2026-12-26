@@ -65,4 +65,4 @@ if command -v node >/dev/null 2>&1; then
   node /usr/local/bin/health-server.js >/dev/null 2>&1 &
 fi
 
-exec /usr/sbin/sshd -D -e -p "${SSH_PORT}"
+exec /usr/sbin/sshd -D -p "${SSH_PORT}"

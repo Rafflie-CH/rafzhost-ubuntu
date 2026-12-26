@@ -1,4 +1,5 @@
-FROM ubuntu:24.04
+ARG VERSION=24.04
+FROM ubuntu:${VERSION}
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
@@ -8,20 +9,20 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 RUN userdel -r ubuntu 2>/dev/null || true
 
-RUN apt-get update -y \
+RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      openssh-server passwd ca-certificates curl wget gnupg \
-      git vim nano unzip sudo locales \
+      openssh-server passwd ca-certificates curl wget \
+      git vim nano unzip sudo \
       net-tools iputils-ping htop tmux \
  && mkdir -p /run/sshd /root/bots /root/apps /root/.ssh \
  && chmod 755 /run/sshd \
  && (apt-get install -y --no-install-recommends neofetch || true) \
- && apt-get clean && rm -rf /var/lib/apt/lists/*
+ && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - \
  && apt-get install -y --no-install-recommends nodejs \
  && npm install -g pm2 \
- && apt-get clean && rm -rf /var/lib/apt/lists/* \
+ && rm -rf /var/lib/apt/lists/* \
  && node -v && npm -v && pm2 -v
 
 COPY health-server.js /usr/local/bin/health-server.js
